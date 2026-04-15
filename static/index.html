@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Nadu Climate Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="sidebar">
+        <h1 class="logo">🌤️ TN Weather<span>Analytics</span></h1>
+        <ul class="nav">
+            <li class="active"><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#stats">Descriptive Stats</a></li>
+            <li><a href="#trends">Seasonal Trends</a></li>
+            <li><a href="#correlation">Correlation</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>Historical Weather Data Analysis for Tamil Nadu.</p>
+        </div>
+    </div>
+
+    <main class="content">
+        <header>
+            <h2>Overview Dashboard</h2>
+            <div class="profile-area">
+                <div class="status-indicator"></div> Live Data Ready
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="kpi-grid" id="dashboard">
+            <div class="kpi-card glass">
+                <h3>Avg Temperature</h3>
+                <h2 id="kpi-temp">--°C</h2>
+                <div class="kpi-footer">Across all districts</div>
+            </div>
+            <div class="kpi-card glass">
+                <h3>Avg Humidity</h3>
+                <h2 id="kpi-humidity">--%</h2>
+                <div class="kpi-footer">Moderate to High</div>
+            </div>
+            <div class="kpi-card glass">
+                <h3>Total Rainfall (Avg)</h3>
+                <h2 id="kpi-rainfall">--mm</h2>
+                <div class="kpi-footer">Annual Average per city</div>
+            </div>
+            <div class="kpi-card glass">
+                <h3>Data Records</h3>
+                <h2 id="kpi-records">--</h2>
+                <div class="kpi-footer">Over 5 Years</div>
+            </div>
+        </section>
+
+        <!-- Descriptive Statistics Detail -->
+        <section class="panel glass" id="stats">
+            <h3>Variables Descriptive Statistics</h3>
+            <div class="table-container">
+                <table id="stats-table">
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+                            <th>Mean</th>
+                            <th>Median</th>
+                            <th>Std Dev</th>
+                            <th>Min</th>
+                            <th>Max</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Seasonal Trends & City Comparions -->
+        <div class="chart-grid" id="trends">
+            <section class="panel glass">
+                <h3>Seasonal Climate Trends</h3>
+                <p class="subtitle">Monthly averages representing changing seasons</p>
+                <div class="chart-container">
+                    <canvas id="seasonalChart"></canvas>
+                </div>
+            </section>
+            
+            <section class="panel glass">
+                <h3>Inter-city Comparison</h3>
+                <p class="subtitle">Comparing temperatures & rainfall across major cities</p>
+                <div class="chart-container">
+                    <canvas id="cityChart"></canvas>
+                </div>
+            </section>
+        </div>
+
+        <!-- Correlation Analysis -->
+        <section class="panel glass" id="correlation">
+            <h3>Correlation Matrix (Heatmap view)</h3>
+            <p class="subtitle">Visualizing the relationship between climatic components</p>
+            <div class="chart-container" style="max-height: 400px; display: flex; justify-content: center;">
+                <canvas id="correlationChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
